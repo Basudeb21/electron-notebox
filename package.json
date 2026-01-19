@@ -1,0 +1,23 @@
+{
+  "name": "notebox",
+  "version": "1.0.0",
+  "description": "This is a notepadpad app using electron js to learning purpose",
+  "homepage": "https://github.com/Basudeb21/electron-notebox#readme",
+  "bugs": {
+    "url": "https://github.com/Basudeb21/electron-notebox/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Basudeb21/electron-notebox.git"
+  },
+  "license": "ISC",
+  "author": "Basudeb Paul",
+  "type": "modulejs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0"
+  }
+}
