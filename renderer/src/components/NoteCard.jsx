@@ -1,4 +1,6 @@
-function NoteCard({ note, onClick }) {
+import './styles/style.css'
+
+function NoteCard({ note, onClick, onDelete }) {
     const truncate = (text = "", max = 50) => {
         if (text.length <= max) return text;
         return text.slice(0, max) + "...";
@@ -6,7 +8,7 @@ function NoteCard({ note, onClick }) {
 
     return (
         <div
-            className="card p-3 d-flex justify-content-between"
+            className="card p-3 d-flex justify-content-between position-relative"
             style={{
                 background: note.bgColor,
                 cursor: "pointer",
@@ -14,6 +16,25 @@ function NoteCard({ note, onClick }) {
             }}
             onClick={onClick}
         >
+            {/* Delete Icon */}
+            <button
+                className="btn btn-sm btn-light position-absolute"
+                style={{
+                    top: 8,
+                    right: 8,
+                    borderRadius: "50%",
+                    width: 28,
+                    height: 28,
+                    padding: 0
+                }}
+                onClick={(e) => {
+                    e.stopPropagation(); // prevent opening note
+                    onDelete(note.id);
+                }}
+            >
+                🗑️
+            </button>
+
             {/* Content */}
             <div>
                 <h5 className="text-white mb-1">
@@ -38,3 +59,5 @@ function NoteCard({ note, onClick }) {
 }
 
 export default NoteCard;
+
+
